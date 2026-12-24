@@ -8,6 +8,8 @@ citable DOI. Until 1.0 the API may change between minor versions.
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-24
+
 ### Added
 
 - **Web fixtures for layered films.** A synthetic case in
@@ -62,6 +64,34 @@ citable DOI. Until 1.0 the API may change between minor versions.
   `SolverConfig` from a fixed list of fields, so any other field would have
   fallen back to its default from loop 2 on; it now carries every field
   over. `result.json` records `n_loops`, `degree_decay` and `degree_final`.
+- `python -m deppro.streaming_pipeline` failed on its first pixel: Phase 1
+  unpacked eight values from `solver_workers.worker_phase1`, which returns
+  nine (chi2 and objective are separate). The worker's docstring said eight.
+  An end-to-end Phase 1 test on a 2 × 2 synthetic map was added
+  (`tests/integration/test_streaming_pipeline_phase1.py`).
+- `deppro.simulate.H5Writer` wrote the binding energies only as
+  `ezdeprof/BindingEnergy`; `streaming_io.StreamingDepthReader` (and the
+  MATLAB dialect) read `ezdeprof/bindingenergy`. The writer now writes both,
+  so a simulated map can be fed to the streaming pipeline.
+- `GenericLayerSolver._build_profile` reset the linked-element column after
+  the substrate had been added, so a substrate that contains the linked
+  element (an oxide substrate with `linked_element_index` = O) lost its share
+  of it and came out as the cation alone.
+- `VectorizedBatchSolver._gradient_batch` returned the gradient of the
+  unnormalised least squares while the residual and the reported chi2 use
+  per-angle-normalised intensities; it now takes the normalisation Jacobian
+  into account, as `FreeSolver._gradient` does (`check_grad` relative error
+  ~80 % before, < 1e-4 after; `tests/solver/test_vectorized_batch_gradient.py`).
+
+### Known limitations
+
+- The limitations of 0.1.0 about `SemiFreeSolverConfig(gradient_mode=True)`,
+  the semi-free MLX acceptance test and the Anscombe acceptance tests still
+  apply.
+- The fix to `GenericLayerSolver._build_profile` above was not applied to
+  the MLX layer solver: `MLXBatchGenericLayerSolver` still drops the
+  substrate's share of the linked element. Use `GenericLayerSolver` when the
+  substrate contains the linked element (an oxide substrate).
 
 ## [0.2.0] - 2026-11-05
 
@@ -171,27 +201,6 @@ citable DOI. Until 1.0 the API may change between minor versions.
 - The limitations of 0.1.0 about `SemiFreeSolverConfig(gradient_mode=True)`,
   the semi-free MLX acceptance test and the Anscombe acceptance tests still
   apply.
-
-### Fixed
-
-- `python -m deppro.streaming_pipeline` failed on its first pixel: Phase 1
-  unpacked eight values from `solver_workers.worker_phase1`, which returns
-  nine (chi2 and objective are separate). The worker's docstring said eight.
-  An end-to-end Phase 1 test on a 2 × 2 synthetic map was added
-  (`tests/integration/test_streaming_pipeline_phase1.py`).
-- `deppro.simulate.H5Writer` wrote the binding energies only as
-  `ezdeprof/BindingEnergy`; `streaming_io.StreamingDepthReader` (and the
-  MATLAB dialect) read `ezdeprof/bindingenergy`. The writer now writes both,
-  so a simulated map can be fed to the streaming pipeline.
-- `GenericLayerSolver._build_profile` reset the linked-element column after
-  the substrate had been added, so a substrate that contains the linked
-  element (an oxide substrate with `linked_element_index` = O) lost its share
-  of it and came out as the cation alone.
-- `VectorizedBatchSolver._gradient_batch` returned the gradient of the
-  unnormalised least squares while the residual and the reported chi2 use
-  per-angle-normalised intensities; it now takes the normalisation Jacobian
-  into account, as `FreeSolver._gradient` does (`check_grad` relative error
-  ~80 % before, < 1e-4 after; `tests/solver/test_vectorized_batch_gradient.py`).
 
 ## [0.1.0] - 2026-11-02
 
