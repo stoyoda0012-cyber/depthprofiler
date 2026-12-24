@@ -180,3 +180,85 @@ def test_unsupported_variable_stoichiometry(problem):
     with pytest.raises(NotImplementedError):
         MLXBatchGenericLayerSolver(problem['tm'], cfg,
                                    elements=problem['elements'])
+
+
+# --- substrate that contains the linked element (oxide substrate) ---------
+
+OX_WIDTHS = np.array([3.0])
+
+
+def _oxide_layer_config(thk):
+    """TiO2 on SiO2, O linked: the substrate holds the linked element."""
+    return GenericLayerConfig(
+        layers=[LayerDefinition('TiO2', [0, 1], {0: 1.0, 1: 2.0})],
+        substrate=LayerDefinition('SiO2', [2, 1], {2: 1.0, 1: 2.0}),
+        initial_thicknesses=list(thk), initial_widths=list(OX_WIDTHS),
+        thickness_bounds=(1.0, 60.0), linked_element_index=1)
+
+
+@pytest.fixture(scope='module')
+def oxide_problem():
+    depth = np.arange(0, 100, 1.0)
+    angles = [0, 10, 20, 30, 40, 50, 60]
+    elements = [
+        ElementConfig('Ti', '2p', 'TiO2', oxidation_state=4),
+        ElementConfig('O', '1s', 'SiO2', oxidation_state=-2),
+        ElementConfig('Si', '2p', 'SiO2', oxidation_state=4),
+    ]
+    sig = OX_WIDTHS[0] / (2 * np.sqrt(np.log(2)))
+    step = 0.5 * (1 + erf((depth - 20.0) / sig))
+    D0 = np.zeros((len(depth), 3))
+    D0[:, 0] = (1 - step) / 3
+    D0[:, 1] = 2 / 3
+    D0[:, 2] = step / 3
+    tm = TransferMatrix(depth=depth, step_size=1.0, angles=angles,
+                        photon_energy=1486.6)
+    tm.compute(D0, elements)
+    ref = GenericLayerSolver(tm, SolverConfig(method='LLS'),
+                             _oxide_layer_config([20.0]), elements=elements)
+    return dict(tm=tm, elements=elements, depth=depth, ref=ref)
+
+
+def test_oxide_substrate_coefficients():
+    """The substrate keeps its share of the linked element."""
+    from deppro.solvers_mlx.layer_lm import build_layer_coefficients
+    Ccoef, Csub = build_layer_coefficients(_oxide_layer_config([20.0]), 3)
+    np.testing.assert_allclose(Ccoef, [[1 / 3, 2 / 3, 0.0]])
+    np.testing.assert_allclose(Csub, [0.0, 2 / 3, 1 / 3])
+
+
+def test_oxide_substrate_profile_matches_reference(oxide_problem):
+    """The batched profile equals GenericLayerSolver._build_profile when
+    the substrate contains the linked element."""
+    from deppro.solvers_mlx.layer_lm import (
+        build_layer_coefficients, _forward_np)
+    depth = oxide_problem['depth']
+    Ccoef, Csub = build_layer_coefficients(_oxide_layer_config([20.0]), 3)
+    thick = np.array([[8.0], [20.0], [45.0]])
+    width = np.tile(OX_WIDTHS, (3, 1))
+    T = np.zeros((1, len(depth), 3))
+    D, _, _ = _forward_np(T, depth, Ccoef, Csub, thick, width,
+                          np.zeros((3, 1, 3)), 1e-6, 1)
+    for b in range(3):
+        D_ref = oxide_problem['ref']._build_profile(thick[b], OX_WIDTHS)
+        np.testing.assert_allclose(D[b], D_ref, rtol=0, atol=1e-12)
+    # deep in the substrate the composition is SiO2, not Si alone
+    np.testing.assert_allclose(D[:, -1, 1] / D[:, -1, 2], 2.0, rtol=1e-6)
+
+
+def test_oxide_substrate_solve_keeps_linked_element(oxide_problem):
+    """End to end: the solved profile ends in SiO2 (O : Si = 2 : 1)."""
+    tm, ref = oxide_problem['tm'], oxide_problem['ref']
+    I_obs = np.zeros((2, 7, 3))
+    for b, thk in enumerate([12.0, 30.0]):
+        D = ref._build_profile(np.array([thk]), OX_WIDTHS)
+        I = np.stack([tm.get_matrix(e) @ D[:, e] for e in range(3)], axis=-1)
+        I_obs[b] = I / np.maximum(I.sum(1, keepdims=True), 1e-10)
+    mlx = MLXBatchGenericLayerSolver(
+        tm, _oxide_layer_config([20.0]), elements=oxide_problem['elements'])
+    b = mlx.solve_batch(I_obs)
+    np.testing.assert_allclose(b.D_opt[:, -1, 1] / b.D_opt[:, -1, 2], 2.0,
+                               rtol=1e-4)
+    # noise-free data from the reference profile: the thickness comes back
+    np.testing.assert_allclose(b.layer_thicknesses[:, 0], [12.0, 30.0],
+                               atol=0.5)
