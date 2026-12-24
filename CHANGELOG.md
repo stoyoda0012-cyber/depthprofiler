@@ -62,6 +62,12 @@ citable DOI. Until 1.0 the API may change between minor versions.
   `SolverConfig` from a fixed list of fields, so any other field would have
   fallen back to its default from loop 2 on; it now carries every field
   over. `result.json` records `n_loops`, `degree_decay` and `degree_final`.
+- `MLXBatchGenericLayerSolver` dropped the substrate's share of the linked
+  element (`solvers_mlx.layer_lm.build_layer_coefficients`), the same
+  defect as in `GenericLayerSolver._build_profile`. A substrate that
+  contains the linked element (an oxide substrate) came out as the cation
+  alone. **Results of `MLXBatchGenericLayerSolver` change for such
+  substrates;** others are unaffected.
 
 ## [0.2.0] - 2026-11-05
 
