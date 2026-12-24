@@ -88,11 +88,15 @@ class LayerLMResult:
 
 def build_layer_coefficients(layer_config, n_elem):
     """Precompute (Ccoef, Csub) matching GenericLayerSolver._build_profile
-    for FIXED stoichiometry (charge-conservation reset included).
+    for FIXED stoichiometry.
+
+    The linked element needs no special case here: the reference sets its
+    column to the substrate's share plus the layers' shares, which is the
+    same linear form as for every other element.
 
     Ccoef: (n_layers, n_elem) — layer window weights.
     Csub:  (n_elem,)          — substrate step weights.
-    Returns also profile_types list (must all be 'erf' for this solver).
+    Raises NotImplementedError if a layer's profile_type is not 'erf'.
     """
     cfg = layer_config
     n_layers = cfg.n_layers
@@ -109,10 +113,10 @@ def build_layer_coefficients(layer_config, n_elem):
     total_sub = sum(cfg.substrate.stoichiometry.values())
     for e, s in cfg.substrate.stoichiometry.items():
         Csub[e] = s / total_sub
-    # linked element: the reference resets D[:, linked] before summing the
-    # layer contributions, erasing any substrate contribution to it.
-    if cfg.linked_element_index is not None:
-        Csub[cfg.linked_element_index] = 0.0
+    # Csub keeps the linked element's entry. It was zeroed here while the
+    # reference discarded the substrate's share of the linked element; the
+    # reference stopped doing so on 2026-11-07, and a substrate that
+    # contains the linked element (an oxide substrate) must keep it.
     return Ccoef, Csub
 
 

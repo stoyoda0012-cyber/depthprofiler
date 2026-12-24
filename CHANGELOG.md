@@ -77,6 +77,12 @@ citable DOI. Until 1.0 the API may change between minor versions.
   the substrate had been added, so a substrate that contains the linked
   element (an oxide substrate with `linked_element_index` = O) lost its share
   of it and came out as the cation alone.
+- `MLXBatchGenericLayerSolver` dropped the substrate's share of the linked
+  element (`solvers_mlx.layer_lm.build_layer_coefficients`), the same
+  defect as in `GenericLayerSolver._build_profile`. A substrate that
+  contains the linked element (an oxide substrate) came out as the cation
+  alone. **Results of `MLXBatchGenericLayerSolver` change for such
+  substrates;** others are unaffected.
 - `VectorizedBatchSolver._gradient_batch` returned the gradient of the
   unnormalised least squares while the residual and the reported chi2 use
   per-angle-normalised intensities; it now takes the normalisation Jacobian
@@ -88,10 +94,6 @@ citable DOI. Until 1.0 the API may change between minor versions.
 - The limitations of 0.1.0 about `SemiFreeSolverConfig(gradient_mode=True)`,
   the semi-free MLX acceptance test and the Anscombe acceptance tests still
   apply.
-- The fix to `GenericLayerSolver._build_profile` above was not applied to
-  the MLX layer solver: `MLXBatchGenericLayerSolver` still drops the
-  substrate's share of the linked element. Use `GenericLayerSolver` when the
-  substrate contains the linked element (an oxide substrate).
 
 ## [0.2.0] - 2026-11-05
 
