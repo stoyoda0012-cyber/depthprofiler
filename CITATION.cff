@@ -15,8 +15,8 @@ authors:
     affiliation: >-
       Office of Institutional Advancement and Communications,
       Kyoto University, Kyoto, Japan
-version: 0.3.0
-date-released: '2026-12-24'
+version: 0.4.0
+date-released: '2026-12-26'
 doi: 10.5281/zenodo.23877023
 identifiers:
   - type: doi

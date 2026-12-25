@@ -8,6 +8,8 @@ citable DOI. Until 1.0 the API may change between minor versions.
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-26
+
 ### Added
 
 - **Depth profiles from a photon-energy series** (`deppro.energy_series`).
