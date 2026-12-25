@@ -7,8 +7,9 @@ use.
 ## Quick Start
 
 ```python
+import numpy as np
 from deppro import (
-    create_multilayer_profile,
+    ElementConfig,
     TransferMatrix,
     GenericLayerSolver, GenericLayerConfig, LayerDefinition,
     SolverConfig,
@@ -16,11 +17,18 @@ from deppro import (
 
 # Transfer matrix
 tm = TransferMatrix(
-    depth=np.arange(0, 200, 1.0),
+    depth=np.arange(0.5, 200.5, 1.0),   # Å, centers of the cells
     step_size=1.0,
     angles=[0, 15, 30, 45, 60],
     photon_energy=1486.6,
 )
+
+elements = [
+    ElementConfig('Si', '2p', 'SiO2', binding_energy=103.5),
+    ElementConfig('O', '1s', 'SiO2', binding_energy=532.0),
+    ElementConfig('Si', '2p', 'Si', binding_energy=99.5),
+]
+tm.compute(np.full((200, 3), 1 / 3), elements)      # first guess of the concentrations
 
 # GenericLayerSolver (thickness estimation for a known structure)
 config = GenericLayerConfig(
@@ -34,6 +42,8 @@ config = GenericLayerConfig(
 )
 solver = GenericLayerSolver(tm, SolverConfig(method='LLS'), config)
 result = solver.solve(I_obs)
+tm.compute(result.D_opt, elements)                  # the mean free paths depend on the composition,
+result = solver.solve(I_obs)                        # so solve again with that of the result
 print(f"Thickness: {result.layer_thicknesses[0]:.2f} Å")
 ```
 

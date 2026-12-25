@@ -8,6 +8,12 @@ citable DOI. Until 1.0 the API may change between minor versions.
 
 ## [Unreleased]
 
+### Fixed
+
+- The Quick Start of `docs/api_reference.md` stopped with a `NameError` and
+  never computed the transfer matrix. It now runs once `I_obs` holds the
+  measured intensities.
+
 ## [0.3.0] - 2026-12-24
 
 ### Added
