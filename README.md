@@ -69,6 +69,24 @@ weakly towards its starting value. To change only the penalty, pass the
 prior (`D_prior`) explicitly. `GenericLayerSolver` is unregularised. `StructureAnalyzer`
 suggests a solver from the intensities.
 
+**Change the photon energy instead of the angle.** Inverting a photon-energy
+series is an established approach, for thin films
+([Weiland et al. 2014](https://doi.org/10.1002/sia.5517)) and for liquid
+interfaces ([PROPHESY](https://doi.org/10.1107/S1600577523006124)).
+`deppro.energy_series` stacks the transfer matrices of several photon
+energies, at one emission angle or more, into one matrix
+(`EnergySeriesTransferMatrix`) that the three solvers take in place of an
+angular one. Its own solver, `EnergySeriesSolver`, fits ratios of
+intensities within each spectrum (the fraction of a chemical state, or one
+core level over another), so the photon energies need no common intensity
+scale. Such a series fixes only a few numbers. If the assumed relative
+sensitivity of two core levels (film over substrate, a constant factor) is
+too small, a thicker film hides it at nearly the same misfit, so the factor
+and the depth scale cannot both be fitted. The solver therefore takes this
+factor as an input, and `scan_scale` shows which parts of the profile move
+with it. `python -m deppro.examples.energy_series_au_si` applies the solver
+to a published Au/Si series.
+
 To see what a choice does where the truth is known, the synthetic round
 trip generates a map of profiles, adds Poisson noise, inverts it and
 reports RMSE and the Wasserstein distance W1 per element:
@@ -157,8 +175,14 @@ depth profiles, not a three-dimensional tomographic reconstruction.
   the profiles show the layer sequence of an RBS reference of the same
   sample and a total thickness consistent with stylus profilometry.
 - **Possible with the current code, not yet published**: the same
-  per-pixel comparison on a laterally resolved map, and comparisons of
-  structure models and regularisers on measured data.
+  per-pixel comparison on a laterally resolved map, comparisons of
+  structure models and regularisers on measured data, and the inversion of
+  a photon-energy series with `EnergySeriesSolver`. (The Au/Si series in
+  [Surf. Sci. 778 (2027) 123150](https://doi.org/10.1016/j.susc.2026.123150)
+  was inverted with separate scripts, kept in
+  [its data collection](https://doi.org/10.5281/zenodo.22328112), that use
+  the transfer matrix of this package; the example `energy_series_au_si`
+  gives other depths than the article.)
 - **Still to be verified**: a quantitative comparison of the
   reconstructions with an independent depth measurement (for example RBS
   or SIMS on the same sample), and whether the conclusions of the two

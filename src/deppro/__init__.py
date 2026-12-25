@@ -7,6 +7,7 @@ Modules:
     depth_profile: Layer structure and concentration profile
     transfer_matrix: Electron intensity calculation with IMFP
     imfp: Inelastic Mean Free Path calculations (TPP-2M)
+    energy_series: Depth profiles from a photon-energy series
     depth_generator: Generate simulated depth profiles
     cli_depth: Command-line interface for depth profile operations
 

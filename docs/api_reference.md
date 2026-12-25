@@ -7,8 +7,9 @@ use.
 ## Quick Start
 
 ```python
+import numpy as np
 from deppro import (
-    create_multilayer_profile,
+    ElementConfig,
     TransferMatrix,
     GenericLayerSolver, GenericLayerConfig, LayerDefinition,
     SolverConfig,
@@ -16,11 +17,18 @@ from deppro import (
 
 # Transfer matrix
 tm = TransferMatrix(
-    depth=np.arange(0, 200, 1.0),
+    depth=np.arange(0.5, 200.5, 1.0),   # Å, centers of the cells
     step_size=1.0,
     angles=[0, 15, 30, 45, 60],
     photon_energy=1486.6,
 )
+
+elements = [
+    ElementConfig('Si', '2p', 'SiO2', binding_energy=103.5),
+    ElementConfig('O', '1s', 'SiO2', binding_energy=532.0),
+    ElementConfig('Si', '2p', 'Si', binding_energy=99.5),
+]
+tm.compute(np.full((200, 3), 1 / 3), elements)      # first guess of the concentrations
 
 # GenericLayerSolver (thickness estimation for a known structure)
 config = GenericLayerConfig(
@@ -34,6 +42,8 @@ config = GenericLayerConfig(
 )
 solver = GenericLayerSolver(tm, SolverConfig(method='LLS'), config)
 result = solver.solve(I_obs)
+tm.compute(result.D_opt, elements)                  # the mean free paths depend on the composition,
+result = solver.solve(I_obs)                        # so solve again with that of the result
 print(f"Thickness: {result.layer_thicknesses[0]:.2f} Å")
 ```
 
@@ -54,6 +64,10 @@ print(f"Thickness: {result.layer_thicknesses[0]:.2f} Å")
 │  SemiFreeSolver                                                     │
 │    └─ substrate: fixed erf; surface: free optimization              │
 │    └─ use: the intermediate approach                                │
+│                                                                     │
+│  EnergySeriesSolver (deppro.energy_series)                          │
+│    └─ smooth profile from intensity ratios within each spectrum     │
+│    └─ use: peak-area ratios with errors at several photon energies  │
 └─────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -113,6 +127,7 @@ on conditions when applied to measured data.
 | `GenericLayerSolver` | low | the thickness of each layer (and the stoichiometry with `optimize_stoichiometry=True`) | films with a known layer structure |
 | `FreeSolver` | high | the concentration of every element at every depth | exploring a film of unknown structure |
 | `SemiFreeSolver` | medium | the concentration of the free elements at each depth, and the position of the substrate interface expressed as an erf | films whose substrate interface is one erf (multilayers included) |
+| `EnergySeriesSolver` | high | the fraction of every phase at a set of depth nodes, under a smoothness penalty | intensity ratios measured at several photon energies (and angles) |
 
 `SemiFreeSolver` was used in the two published papers (JVST A, doi:10.1116/6.0005585;
 SIA, doi:10.1002/sia.70123) for the analysis of C/Al₂O₃/TiO₂/Si multilayers (L1
@@ -310,6 +325,100 @@ config = SemiFreeSolverConfig(
 solver = SemiFreeSolver(tm, SolverConfig(method='LLS'), config)
 ```
 
+### EnergySeriesSolver (photon-energy series)
+
+`deppro.energy_series` inverts a series in which the photon energy changes and the
+emission angle need not. `EnergySeriesTransferMatrix` stacks one row per (photon energy,
+angle) pair, energy by energy; `EnergySeriesSolver` fits ratios of intensities within each
+row.
+
+```python
+import numpy as np
+from deppro import ElementConfig
+from deppro.energy_series import (
+    EnergySeriesTransferMatrix, EnergySeriesSolver, IntensityRatio, cross_section_ratio,
+)
+
+# Measured, one value per photon energy: energies (eV), alloy_fraction (alloy share of the
+# Au 4f area) and si_over_au (Si 2p area over Au 4f area, not corrected for cross sections)
+tm = EnergySeriesTransferMatrix(
+    depth=np.arange(0.5, 60.5, 1.0), step_size=1.0,   # Å, centers of the cells
+    photon_energies=energies, angles=0.0,             # every energy with every angle
+    work_function=0.0,                                # energies refer to the Fermi level
+    imfp='TPP-2M',                                    # or 'TPP', 'TPP-2', 'JTP'
+)
+species = [
+    ElementConfig('Au', '4f', 'Au', binding_energy=84.0),    # 0: metal, the substrate
+    ElementConfig('Au', '4f', 'Au', binding_energy=84.7),    # 1: Au in the alloy
+    ElementConfig('Si', '2p', 'Si', binding_energy=100.0),   # 2: all Si
+]
+s = cross_section_ratio(('Si', '2p'), ('Au', '4f'), tm.photon_energies)
+ratios = [
+    IntensityRatio([1], [0, 1], alloy_fraction, sigma=0.03),
+    IntensityRatio([2], [0, 1], si_over_au, sigma=0.05 * s, sensitivity=s),
+]
+solver = EnergySeriesSolver(tm, species, substrate=0, nodes=np.arange(0.0, 60.0, 2.5), alpha=2.5)
+result = solver.solve(ratios)            # result.D_opt: fractions [nDepth, nSpecies]
+```
+
+- **Model.** The value of a ratio is `scale × sensitivity ×` (emitters of the numerator
+  seen at the surface) / (those of the denominator). `sensitivity` holds the known
+  dependence of the raw peak areas on the photon energy (cross sections, analyzer
+  transmission, angular asymmetry); leave it at 1 if the areas are already corrected.
+  `scale` is a constant, 1 when all these and the densities are taken at face value. An
+  error in the energy dependence of `sensitivity` moves the depths, and neither
+  `scan_scale` nor `chi2` shows it. The mean free paths follow the fitted composition, and
+  the substrate continues below the depth grid.
+- **Species and ratios.** List one line per phase, and for the N states of one line give
+  N − 1 fractions. N species need N − 1 independent ratios that link them all to the
+  substrate; otherwise the data do not fix some of the amounts, and `solve` raises an error.
+- **The factor between two core levels is not fitted.** For a film at the surface, with its
+  level in the numerator, a factor that is too small is hidden by a thicker, more gradual
+  film at nearly the same misfit: halving it roughly doubles the amount of the film species.
+  One that is too large is hidden only while the film is thin or gradual.
+  `solver.scan_scale(ratios, 1, [0.25, 0.5, 1, 2, 4])` solves again with the scale of
+  `ratios[1]` multiplied by each factor. Quote only what holds along the scan and in nearly all
+  refits of `bootstrap`, or state the factor together with the depth. The minimum of `chi2`
+  is not an estimate of the factor: `chi2` usually falls toward the thicker film even when
+  the true factor is 1.
+- **Mean free paths.** All depths are proportional to them: an error of 10 % there changes
+  every depth by about 10 % without a sign in `chi2`.
+- **Average over the probed area.** The film is taken as uniform in the plane. Patches side
+  by side are fitted just as well, at every energy and angle, with about the composition
+  averaged over the area. A mixed layer or a gradual transition can therefore also be patches
+  or islands; only a laterally resolved measurement tells them apart.
+- **A flat surface.** A film of constant thickness on particles much larger than the depths
+  is fitted just as well, but comes out too thick, by a factor of up to 2 for thin films.
+- **Smoothness.** `alpha` (Å) weighs `∫(dD/dz)² dz` for each species and does not depend on
+  the node spacing. `chi2` grows smoothly with it, so no value stands out: state the one
+  used and give the range over `solver.scan_alpha(ratios, [0.1, 1, 10])` (factors on
+  `alpha`). `result.n_effective` is about how many numbers the data fix at this `alpha`;
+  compare `chi2` with `n_data − n_effective`.
+- **Nodes.** The deepest one is pure substrate and must lie well below the film for every
+  factor of a scan. Check this by adding deeper nodes, because `chi2` need not show it.
+- **Random errors.** `solver.bootstrap(ratios)` fits data drawn from the fitted model and
+  returns one result per sample. The spread can be skewed; quote percentiles, from enough
+  samples that they do not change with `seed`. They leave out the smoothing, the factor and
+  the mean free paths. For sharp layers the whole range usually lies slightly too deep, and
+  the amount of the whole film tends to come out too large. The upper ends, and how often two
+  layers change places, grow with the depth of the deepest node, because the data hardly
+  limit traces far below the film; state that depth and `alpha` too.
+- **Summary numbers** for species `e`, in Å: `result.amount(e)`, the thickness of a dense
+  layer of the same material, and `result.median_depth(e)`, the depth above which half of it
+  lies.
+- **Cross sections.** `cross_section_ratio` adds the spin-orbit components of a subshell and
+  raises an error outside the tabulated energies instead of extrapolating. The Yeh-Lindau
+  table has no values between 1487 and 8048 eV; use `source='scofield'` there.
+- **Other solvers.** `FreeSolver`, `SemiFreeSolver` and `GenericLayerSolver` accept an
+  `EnergySeriesTransferMatrix` in place of a `TransferMatrix`; "angle" then means "row".
+  First call `tm.compute(D, elements)` with a guess `D` of the concentrations
+  [nDepth, nElement], and repeat with the result, because the mean free paths depend on it.
+  The intensities must be corrected for the cross sections and the analyzer transmission,
+  and the depth grid must reach several mean free paths below the film.
+
+`python -m deppro.examples.energy_series_au_si` applies the solver to a published Au/Si
+series and prints both scans.
+
 ### SemiFreeSolver + stoichiometric mode (NON / ONO analysis)
 
 For systems in which O and N vary independently, such as NON (Si₃N₄/SiO₂/Si₃N₄/Si)
@@ -415,6 +524,7 @@ deppro/
 ├── __init__.py              # package exports
 ├── depth_profile.py         # depth-profile generation
 ├── transfer_matrix.py       # transfer matrix, angle-resolved calculation
+├── energy_series.py         # photon-energy series: stacked matrix and ratio solver
 ├── imfp.py                  # TPP-2M IMFP calculation
 ├── inverse_solver.py        # the inverse solvers
 ├── structure_analyzer.py    # automatic structure analysis
