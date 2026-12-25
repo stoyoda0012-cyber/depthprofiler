@@ -346,7 +346,8 @@ def cross_section_ratio(
         numerator: (element symbol, orbital), for example ('Si', '2p')
         denominator: (element symbol, orbital), for example ('Au', '4f')
         photon_energies: Photon energies (eV)
-        source: 'yeh_lindau' (up to 8047.8 eV) or 'scofield' (1 to 30 keV);
+        source: 'yeh_lindau' (up to 8047.8 eV; Cu 3d up to 1486.6 eV with
+            toyomacro v0.7.0) or 'scofield' (1 to 30 keV);
             other energies raise ValueError. Values between the tabulated
             energies are interpolated; Yeh-Lindau has none between 1487 and
             8048 eV, so use Scofield there.

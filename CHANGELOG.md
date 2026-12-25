@@ -8,6 +8,20 @@ citable DOI. Until 1.0 the API may change between minor versions.
 
 ## [Unreleased]
 
+### Changed
+
+- **The `fit` extra installs toyomacro v0.7.0** (was v0.3.1). Its compound and
+  Scofield tables are identical to those of v0.3.1. With the default tables,
+  two values that deppro reads change:
+  - Co 3p3/2 binding energy (also used for `3p`): 59 eV instead of 60, so the
+    kinetic energy of that line is 1 eV higher.
+  - Yeh-Lindau Cu 3d at 8047.8 eV: toyomacro withholds the printed value as a
+    suspected misprint, so the line now ends at 1486.6 eV. Above that energy
+    `CrossSectionDatabase` extrapolates instead of interpolating
+    (`is_extrapolated` is set) and gives a smaller value: 0.23 times the
+    previous one at 5414.7 eV, 0.15 times at 8047.8 eV.
+    `energy_series.cross_section_ratio` raises a `ValueError` there.
+
 ## [0.4.0] - 2026-12-26
 
 ### Added

@@ -16,8 +16,9 @@ fixed here, so running this script reproduces the file:
 Compound and binding-energy values come from whichever tables deppro resolves:
 toyomacro's bundled tables by default (``pip install 'deppro[fit]'``), or the
 CSVs named by ``DEPPRO_COMPOUND_TABLE_PATH`` / ``DEPPRO_BINDING_ENERGY_TABLE_PATH``.
-The committed file was made with toyomacro 0.3.1 (the release the ``fit`` extra
-pins) and no variable set; the sources are written into the CSV's comment lines.
+The committed file was made with toyomacro 0.3.1 and no variable set; the
+table values it uses are the same in 0.7.0, the release the ``fit`` extra pins.
+The sources are written into the CSV's comment lines.
 The version is read from the installed package metadata, which an editable
 development checkout of toyomacro may not keep up to date.
 
