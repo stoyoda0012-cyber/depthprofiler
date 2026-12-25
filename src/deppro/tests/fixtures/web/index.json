@@ -1,83 +1,83 @@
 {
  "schema": "deppro-web-fixture-index",
  "schema_version": 1,
- "source_commit": "aab206ac898cba37c8fa3d4ae8ab74391ff8d4c6",
- "source_sha256": "66a088cbef4d8d696fffc3931d31ea6cd8aa49baaf0410e99d116aa3c66a2c78",
+ "source_commit": "868ec98c6aab5cc3277c92606d018e9f409f7b97",
+ "source_sha256": "daa42ebec72f60c90350ec5b06ad9ddc558baea302cfd71bff7bf3a2fccff775",
  "cases": [
   {
    "case": "eh2_hfo2_uniform",
    "file": "eh2_hfo2_uniform.json",
-   "sha256": "7655c37800863992de2568ea92019b4674f8b9832684a6560f30d4d73766f91d"
+   "sha256": "0607fe522925008a985386431a3f4e1cd6280fd0cac06bcc031a389f5a15e3f4"
   },
   {
    "case": "eh2_hfo2_lambda_truth",
    "file": "eh2_hfo2_lambda_truth.json",
-   "sha256": "518f24fbb9314063b7a71866ae30f83e0ffe78b9457e33445df841ae2f70bdc7"
+   "sha256": "57879a17e8566e205c4647c0e821be26aefd41157f2f1db83f93f03dadb8d2bc"
   },
   {
    "case": "eh2_hfo2_rebuild2",
    "file": "eh2_hfo2_rebuild2.json",
-   "sha256": "eb55940815a6bbb0b979c265d46400866b08b2369e95be256b41fdc2d3177cf3"
+   "sha256": "04ea8b38ac1b6a826423f0ef8aeea53f72a0dc7523f3bb6eaa8f9c572491365c"
   },
   {
    "case": "eh2_hfo2_inversion_without_l",
    "file": "eh2_hfo2_inversion_without_l.json",
-   "sha256": "4d81729a34f5e6143d12e1d230003d507fbf3cf373bd4b2ddfd4ba93eb7f8e55"
+   "sha256": "3a5299e90d7b04d5d6a7693b2665bc82203ed8bc0f0c7812db8e12d5ce594402"
   },
   {
    "case": "eh2_hfo2_inversion_source_88",
    "file": "eh2_hfo2_inversion_source_88.json",
-   "sha256": "4d813a4066cde0a3760a1d400551bfc65d65e38f324a249ca041f6f27f5daa88"
+   "sha256": "3adf82ddcbecf7e97780378b865d923251211910e1e58fada5b36792dd5f140e"
   },
   {
    "case": "eh2_hfo2_l2",
    "file": "eh2_hfo2_l2.json",
-   "sha256": "1307f324e6d15c9e0b7b1b3570a7eab64fa2a9eae7dd2949e26d3e9e56f9165a"
+   "sha256": "7b22ed9cb3ab0abd7be7df24e7aa417303a46ea6a62a32fb9a8908f616cbc54f"
   },
   {
    "case": "eh2_hfo2_mem",
    "file": "eh2_hfo2_mem.json",
-   "sha256": "3716ba1463b6708e39867de237c416a12cb81b60f2c56847698cac95f8d9dce5"
+   "sha256": "83f233a5b4e754e63b01381f117f8e7e0e120284f2098d62145e79a209689244"
   },
   {
    "case": "eh2_hfo2_counts",
    "file": "eh2_hfo2_counts.json",
-   "sha256": "26a2f6f8af381a578d181444c714ef340473cbd23c98dc734d66d7b80b259a82"
+   "sha256": "6223bd88bd4d6b3cb086a7529babae17b28a2ae192fb5e4310e53d05f73e03af"
   },
   {
    "case": "eh2_tio2_uniform",
    "file": "eh2_tio2_uniform.json",
-   "sha256": "432de78d7f966998e4ae07b8a7a11d9f873dbd39013bc8b2828bd5022d5a57b6"
+   "sha256": "bf010a3f04e7ee92f97a56c1e286257c6b17ad3fdc5a54a43c4b3fa7cded1d3f"
   },
   {
    "case": "gaka_hfo2_unpolarized",
    "file": "gaka_hfo2_unpolarized.json",
-   "sha256": "ab346857227259bfb89a85be84599c87b8f058c0a8413a1efb4f2c0aa08b2ee5"
+   "sha256": "bc0370d7e56f3e8879d8011d41ca709b00cfb9391c9b23fc7ee8458dd3c83e26"
   },
   {
    "case": "gaka_hfo2_unpolarized_rebuild2",
    "file": "gaka_hfo2_unpolarized_rebuild2.json",
-   "sha256": "58e154194b0b5035fff36963ea679973803578e484214d047ca5c9787b2c732b"
+   "sha256": "68b905a7d32b91551f74e5bd134a5d1f2e1c2bab509c436f285eb9e9cbd45039"
   },
   {
    "case": "alka_sio2_unpolarized",
    "file": "alka_sio2_unpolarized.json",
-   "sha256": "25ec134edf0646e3719bb3ab8b14c4cc3bfb95014cf3765d34728cd7c8a5de57"
+   "sha256": "1ef09b74b793ad23af83162a156cc6d1ba6aa734906bb84a49dce2a7a48087c3"
   },
   {
    "case": "gaka_c_al2o3_tio2_layered",
    "file": "gaka_c_al2o3_tio2_layered.json",
-   "sha256": "5fe6eb1a2e1daa62810fd63b45c91f8d1aa55f34c281737cdd56f3156c8499d2"
+   "sha256": "93069e2747a80bb09cdf7c530a969abf376521c66360cae59d210319f13182cf"
   },
   {
    "case": "gaka_hfo2_sio2_layered",
    "file": "gaka_hfo2_sio2_layered.json",
-   "sha256": "025a58fc02a0dd8db81073f29ded0cf4affed83f560d73cf57ad7992377e0ab2"
+   "sha256": "a544c73a58807f07ea83957657e8ad5851bfe7e060c265e19b3c24d4bfcf4dff"
   },
   {
    "case": "alka_hfo2_sio2_layered",
    "file": "alka_hfo2_sio2_layered.json",
-   "sha256": "efb2f2977584e15028ddaa42000b358b9bc44d450de32a902260bf0de5975331"
+   "sha256": "09e3006751fb2d789cf917e140aa2bbe28180fc5c9f3cdd68e4b35e8f08a1182"
   }
  ]
 }
