@@ -8,6 +8,21 @@ citable DOI. Until 1.0 the API may change between minor versions.
 
 ## [Unreleased]
 
+### Added
+
+- **Depth profiles from a photon-energy series** (`deppro.energy_series`).
+  `EnergySeriesTransferMatrix` stacks the transfer matrices of several photon
+  energies and emission angles, with a choice of mean free path formula (TPP,
+  TPP-2, TPP-2M, JTP), and is accepted by `FreeSolver`, `SemiFreeSolver` and
+  `GenericLayerSolver`. `EnergySeriesSolver` fits intensity ratios within each
+  spectrum, so the photon energies need no common intensity scale. The constant
+  factor between two core levels (film over substrate) is an input, not a fit
+  parameter, because a factor that is too small is hidden by a thicker film:
+  `scan_scale` shows the dependence. `cross_section_ratio` gives the ratio of
+  two subshell cross sections. `python -m deppro.examples.energy_series_au_si`
+  applies the solver to a published Au/Si series. Existing solvers and their
+  results are unchanged.
+
 ### Fixed
 
 - The Quick Start of `docs/api_reference.md` stopped with a `NameError` and
