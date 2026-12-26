@@ -307,6 +307,8 @@ Archived on Zenodo:
 
 - **All versions** (concept DOI; resolves to the latest):
   [10.5281/zenodo.23877023](https://doi.org/10.5281/zenodo.23877023)
+- **v0.4.0**:
+  [10.5281/zenodo.25644596](https://doi.org/10.5281/zenodo.25644596)
 - **v0.3.0**:
   [10.5281/zenodo.25589383](https://doi.org/10.5281/zenodo.25589383)
 - **v0.2.0**:
