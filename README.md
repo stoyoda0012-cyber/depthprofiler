@@ -275,11 +275,14 @@ tests.
   MLX and CPU solvers is not claimed for all settings.
 - Two acceptance tests of the Anscombe transform
   (`test_wls_poisson.py::test_anscombe_improves_poisson` and
-  `::test_anscombe_similar_for_gaussian`) pass on the Linux CI but fail
-  on the author's macOS machine; no improvement is claimed across
-  platforms.
+  `::test_anscombe_similar_for_gaussian`) fail on the author's macOS
+  machine. On the Linux CI the result varies between runs of the same
+  solver code: most runs pass, and in the others the first test fails just
+  above its limit (an error 1.21 times that of the untransformed fit; the
+  limit is 1.2). The cause has not been established. No improvement is
+  claimed on any platform.
 - A plain `pytest` therefore reports these acceptance tests as failures
-  on macOS. They are kept failing on purpose rather than relaxed: the
+  on macOS, and can report the first Anscombe test on Linux. They are kept failing on purpose rather than relaxed: the
   regression suite (what CI runs on every pull request) deselects them,
   and separate acceptance jobs show their state (the MLX one is run by
   hand on macOS). Skipped tests (for example when an optional dependency or
