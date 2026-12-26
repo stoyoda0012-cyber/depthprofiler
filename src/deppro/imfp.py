@@ -31,11 +31,10 @@ from pathlib import Path
 from typing import Dict, Optional, Tuple, Union
 import csv
 
-# How to install toyomacro (not on PyPI). Pinned to the release this package was
-# checked against in a clean venv, the same tag the ``fit`` extra in
-# pyproject.toml names; CI installs toyomacro through that extra too (a weekly
+# How to install toyomacro (not on PyPI). Pinned to the same tag as the ``fit``
+# extra in pyproject.toml; CI installs toyomacro through that extra too (a weekly
 # job also tests against toyomacro's main).
-TOYOMACRO_INSTALL = "pip install 'toyomacro @ git+https://github.com/stoyoda0012-cyber/toyomacro@v0.3.1'"
+TOYOMACRO_INSTALL = "pip install 'toyomacro @ git+https://github.com/stoyoda0012-cyber/toyomacro@v0.8.1'"
 
 
 @dataclass
@@ -464,12 +463,14 @@ class BindingEnergyDatabase:
     :class:`CompoundDatabase` — the old default was a ``BindingEnergyTable.csv``
     in an unversioned sibling directory next to the repository, which CI cannot get.
 
-    Unlike the compound table, **this swap changes no numbers.** Every
-    (element, orbital) pair either source holds, NaN entries excluded:
-    1361 agree, none disagree, and neither side has an entry the other
-    lacks. Both are the standard elemental compilation (toyomacro's
-    DATA_SOURCES.md traces its copy to Bearden & Burr 1967 and Fuggle &
-    Mårtensson 1980, cross-checked against the LBNL X-ray Data Booklet).
+    Unlike the compound table, **this swap changed no numbers** when it was
+    made. Every (element, orbital) pair either source held, NaN entries
+    excluded: 1361 agreed, none disagreed, and neither side had an entry the
+    other lacked. toyomacro has since corrected one value: Co 3p3/2 is 59 eV
+    instead of 60 since v0.7.0. Both are the standard elemental compilation
+    (toyomacro's DATA_SOURCES.md traces its copy to Bearden & Burr 1967 and
+    Fuggle & Mårtensson 1980, cross-checked against the LBNL X-ray Data
+    Booklet).
 
     That count replaces the "1266 pairs" figure claimed when this class was
     switched over. The earlier comparison walked only the orbitals named in

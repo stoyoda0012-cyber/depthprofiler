@@ -51,11 +51,12 @@ Issues = "https://github.com/stoyoda0012-cyber/depthprofiler/issues"
 [project.optional-dependencies]
 # Neither sibling package is on PyPI, so the extras name the GitHub release tag
 # directly (PEP 508 direct reference). pip resolves these from a checkout, a
-# wheel or an sdist; an index upload would have to drop them. The pins are the
-# releases this package was checked against in a clean venv (see
-# docs/reproduction_records/). CI installs the same pins through the extras;
-# a weekly CI job also runs the regression suite against toyomacro's main.
-#   toyomacro   v0.3.1 = c7ecdbb43d84ac8034af59126de8e5dd2c8ab411
+# wheel or an sdist; an index upload would have to drop them. CI installs the
+# toyomacro pin through the ``fit`` extra; a weekly CI job also runs the
+# regression suite against toyomacro's main. The clean-venv check in
+# docs/reproduction_records/ was made with toyomacro v0.3.1 and dnndenoiser
+# v0.1.2.
+#   toyomacro   v0.8.1 = 2c969d8cd612d1399019190d5ee2312e676c3adc
 #   dnndenoiser v0.1.2 = c375d3d8164beaf9a21390646aa8a3f04eaf9f46
 # (v0.1.2 carries the network class the bridge needs; running dnndenoiser's own
 #  ``infer`` on a measured frame stack needs a later dnndenoiser release.)
@@ -64,7 +65,7 @@ Issues = "https://github.com/stoyoda0012-cyber/depthprofiler/issues"
 nn  = ["torch>=2.0", "dnndenoiser @ git+https://github.com/stoyoda0012-cyber/dnndenoiser@v0.1.2"]
 # Compound / binding-energy / cross-section tables (imfp.py, haxpes/cross_section_*)
 # and the Voigt peak-fit bridge (depth_generator.py)
-fit = ["toyomacro @ git+https://github.com/stoyoda0012-cyber/toyomacro@v0.3.1"]
+fit = ["toyomacro @ git+https://github.com/stoyoda0012-cyber/toyomacro@v0.8.1"]
 # Apple-GPU batched solvers (solvers_mlx/)
 mlx = ["mlx"]
 dev = ["pytest>=7.4"]
