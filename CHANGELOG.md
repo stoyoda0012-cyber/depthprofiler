@@ -21,6 +21,13 @@ citable DOI. Until 1.0 the API may change between minor versions.
     (`is_extrapolated` is set) and gives a smaller value: 0.23 times the
     previous one at 5414.7 eV, 0.15 times at 8047.8 eV.
     `energy_series.cross_section_ratio` raises a `ValueError` there.
+- **The `nn` extra installs dnndenoiser v0.2.0** (was v0.1.2). The network code
+  that `HaxpesDenoiser` loads is identical in the two releases, so existing
+  weights load as before. `dnndenoiser infer` now reads a measured frame stack.
+  dnndenoiser's own `evaluate` command and `SyntheticGenerator.save_hdf5` have
+  breaking changes, and its `train --seed` now takes effect for `noise2clean`
+  and `noise2noise`, where it was ignored; deppro uses none of these. See its
+  changelog.
 
 ## [0.4.0] - 2026-12-26
 
