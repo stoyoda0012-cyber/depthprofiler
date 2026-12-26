@@ -22,8 +22,8 @@ Where the two sources are *known* to differ, outside the pinned cases:
 - a few non-production Yeh-Lindau cells differ between the workbook and
   toyomacro (transcription differences, reported to toyomacro for primary-
   source checking); the default source carries toyomacro's values;
-- toyomacro v0.7.0 withholds Yeh-Lindau Cu 3d at 8047.8 eV as a suspected
-  misprint, so on the default source that line ends at 1486.6 eV;
+- toyomacro withholds Yeh-Lindau Cu 3d at 8047.8 eV as a suspected misprint
+  since v0.7.0, so on the default source that line ends at 1486.6 eV;
 - the reported ``energy_range`` starts at the first tabulated value instead of
   the first row of the sheet.
 

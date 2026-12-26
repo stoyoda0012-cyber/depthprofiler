@@ -34,7 +34,7 @@ import csv
 # How to install toyomacro (not on PyPI). Pinned to the same tag as the ``fit``
 # extra in pyproject.toml; CI installs toyomacro through that extra too (a weekly
 # job also tests against toyomacro's main).
-TOYOMACRO_INSTALL = "pip install 'toyomacro @ git+https://github.com/stoyoda0012-cyber/toyomacro@v0.7.0'"
+TOYOMACRO_INSTALL = "pip install 'toyomacro @ git+https://github.com/stoyoda0012-cyber/toyomacro@v0.8.1'"
 
 
 @dataclass
@@ -467,10 +467,10 @@ class BindingEnergyDatabase:
     made. Every (element, orbital) pair either source held, NaN entries
     excluded: 1361 agreed, none disagreed, and neither side had an entry the
     other lacked. toyomacro has since corrected one value: Co 3p3/2 is 59 eV
-    in v0.7.0, the pinned release, instead of 60. Both are the standard
-    elemental compilation (toyomacro's DATA_SOURCES.md traces its copy to
-    Bearden & Burr 1967 and Fuggle & Mårtensson 1980, cross-checked against
-    the LBNL X-ray Data Booklet).
+    instead of 60 since v0.7.0. Both are the standard elemental compilation
+    (toyomacro's DATA_SOURCES.md traces its copy to Bearden & Burr 1967 and
+    Fuggle & Mårtensson 1980, cross-checked against the LBNL X-ray Data
+    Booklet).
 
     That count replaces the "1266 pairs" figure claimed when this class was
     switched over. The earlier comparison walked only the orbitals named in

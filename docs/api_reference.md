@@ -159,7 +159,7 @@ constraints. RMSE is the RMSE of the concentrations over all depths and elements
 | External `CompoundTable.csv` via `DEPPRO_COMPOUND_TABLE_PATH` | 0.1210 | 1.38e-03 | 0.387 | 0.912 | 0.602 |
 
 Measured 2026-10-04 with Python 3.12.11 / NumPy 2.3.3 / SciPy 1.16.3. The result
-depends on the source of the compound table. The compound table of toyomacro v0.7.0,
+depends on the source of the compound table. The compound table of toyomacro v0.8.1,
 which the `fit` extra now installs, is identical to that of v0.3.1.
 
 The "near-perfect reconstruction (RMSE 0.056, 2026-01-29)" that used to be stated

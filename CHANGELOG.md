@@ -10,7 +10,7 @@ citable DOI. Until 1.0 the API may change between minor versions.
 
 ### Changed
 
-- **The `fit` extra installs toyomacro v0.7.0** (was v0.3.1). Its compound and
+- **The `fit` extra installs toyomacro v0.8.1** (was v0.3.1). Its compound and
   Scofield tables are identical to those of v0.3.1. With the default tables,
   two values that deppro reads change:
   - Co 3p3/2 binding energy (also used for `3p`): 59 eV instead of 60, so the
