@@ -34,6 +34,9 @@ identifiers:
   - type: doi
     value: 10.5281/zenodo.25644596
     description: Version DOI for v0.4.0
+  - type: doi
+    value: 10.5281/zenodo.25655461
+    description: Version DOI for v0.4.1
 license: MIT
 repository-code: 'https://github.com/stoyoda0012-cyber/depthprofiler'
 abstract: >-
