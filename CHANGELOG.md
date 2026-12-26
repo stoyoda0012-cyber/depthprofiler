@@ -8,6 +8,8 @@ citable DOI. Until 1.0 the API may change between minor versions.
 
 ## [Unreleased]
 
+## [0.4.1] - 2026-12-26
+
 ### Changed
 
 - **The `fit` extra installs toyomacro v0.8.1** (was v0.3.1). Its compound and
@@ -28,6 +30,10 @@ citable DOI. Until 1.0 the API may change between minor versions.
   breaking changes, and its `train --seed` now takes effect for `noise2clean`
   and `noise2noise`, where it was ignored; deppro uses none of these. See its
   changelog.
+- The README no longer says that the two Anscombe acceptance tests pass on
+  Linux: `test_anscombe_improves_poisson` fails in some Linux CI runs of the
+  same solver code. The cause has not been established. The tests, their limits
+  and the solvers are unchanged.
 
 ## [0.4.0] - 2026-12-26
 
