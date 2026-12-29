@@ -34,7 +34,7 @@ import csv
 # How to install toyomacro (not on PyPI). Pinned to the same tag as the ``fit``
 # extra in pyproject.toml; CI installs toyomacro through that extra too (a weekly
 # job also tests against toyomacro's main).
-TOYOMACRO_INSTALL = "pip install 'toyomacro @ git+https://github.com/stoyoda0012-cyber/toyomacro@v0.8.1'"
+TOYOMACRO_INSTALL = "pip install 'toyomacro @ git+https://github.com/stoyoda0012-cyber/toyomacro@v0.9.0'"
 
 
 @dataclass
@@ -466,11 +466,9 @@ class BindingEnergyDatabase:
     Unlike the compound table, **this swap changed no numbers** when it was
     made. Every (element, orbital) pair either source held, NaN entries
     excluded: 1361 agreed, none disagreed, and neither side had an entry the
-    other lacked. toyomacro has since corrected one value: Co 3p3/2 is 59 eV
-    instead of 60 since v0.7.0. Both are the standard elemental compilation
-    (toyomacro's DATA_SOURCES.md traces its copy to Bearden & Burr 1967 and
-    Fuggle & Mårtensson 1980, cross-checked against the LBNL X-ray Data
-    Booklet).
+    other lacked. Both were the standard elemental compilation (toyomacro's
+    DATA_SOURCES.md traces its copy to Bearden & Burr 1967 and Fuggle &
+    Mårtensson 1980, cross-checked against the LBNL X-ray Data Booklet).
 
     That count replaces the "1266 pairs" figure claimed when this class was
     switched over. The earlier comparison walked only the orbitals named in
@@ -478,6 +476,11 @@ class BindingEnergyDatabase:
     it checked the loader against its own restriction and reported full
     agreement while 316 pairs were unreachable. The population has to be
     taken from the data, not from the code being tested.
+
+    toyomacro has since changed 96 values. Co 3p3/2 is 59 eV instead of 60
+    since v0.7.0. Since v0.9.0 the 4p, 4d, 4f, 5p, 5d and 6p doublets of Np to
+    Fm are those printed in the 2018 and 2019 Trzhaskovskaya tables (95 values
+    changed; Es 5p3/2 is the same in both).
 
     Note for debugging: ``ElementConfig.__post_init__`` catches
     FileNotFoundError here and leaves ``binding_energy`` as None, so a

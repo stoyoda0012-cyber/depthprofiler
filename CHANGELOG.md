@@ -8,6 +8,17 @@ citable DOI. Until 1.0 the API may change between minor versions.
 
 ## [Unreleased]
 
+### Changed
+
+- **The `fit` extra installs toyomacro v0.9.0** (was v0.8.1). With the default
+  tables, the binding energies of Np to Fm (Z = 93 to 100) change for the 4p,
+  4d, 4f, 5p, 5d and 6p doublets, 95 values in all: toyomacro now holds the
+  values printed in the 2018 and 2019 Trzhaskovskaya tables, where it held one
+  value for both members of a doublet. Np 4f7/2, for example, is 403.4 eV
+  instead of 460.4, and Np 4f5/2 is 414.3. The kinetic energies of these lines
+  change by the same amounts. No other element changes, and neither do the
+  compound, cross-section and angular tables that deppro reads.
+
 ## [0.4.1] - 2026-12-26
 
 ### Changed
