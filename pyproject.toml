@@ -56,7 +56,7 @@ Issues = "https://github.com/stoyoda0012-cyber/depthprofiler/issues"
 # regression suite against toyomacro's main. The clean-venv check in
 # docs/reproduction_records/ was made with toyomacro v0.3.1 and dnndenoiser
 # v0.1.2.
-#   toyomacro   v0.8.1 = 2c969d8cd612d1399019190d5ee2312e676c3adc
+#   toyomacro   v0.9.0 = b1f4c342c31e4395e62139a3067ad7750ee92607
 #   dnndenoiser v0.2.0 = 53135373a9e0b13c58e824db25d6e8a2c28ef02a
 # (The bridge needs only the network class, which is the same in v0.1.2 and
 #  v0.2.0; dnndenoiser's own ``infer`` reads a measured frame stack from v0.2.0.)
@@ -65,7 +65,7 @@ Issues = "https://github.com/stoyoda0012-cyber/depthprofiler/issues"
 nn  = ["torch>=2.0", "dnndenoiser @ git+https://github.com/stoyoda0012-cyber/dnndenoiser@v0.2.0"]
 # Compound / binding-energy / cross-section tables (imfp.py, haxpes/cross_section_*)
 # and the Voigt peak-fit bridge (depth_generator.py)
-fit = ["toyomacro @ git+https://github.com/stoyoda0012-cyber/toyomacro@v0.8.1"]
+fit = ["toyomacro @ git+https://github.com/stoyoda0012-cyber/toyomacro@v0.9.0"]
 # Apple-GPU batched solvers (solvers_mlx/)
 mlx = ["mlx"]
 dev = ["pytest>=7.4"]
